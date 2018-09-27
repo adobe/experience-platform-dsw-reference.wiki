@@ -7,7 +7,7 @@ The homepage aims to provide all the information and help necessary to fully exp
 
 
 ## Important Links ##
-[Frequently Asked Questions](#faq)
+[Frequently Asked Questions](https://github.com/adobe/acp-data-services-dsw-reference/wiki/Frequently-Asked-Questions)
 
 [APIs](http://opensource.adobe.com/acp-data-services-dsw-reference/)
 
