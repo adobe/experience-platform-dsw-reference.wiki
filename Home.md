@@ -3,8 +3,12 @@
 Welcome to the Data Science Workspace Homepage.
 
 ## Mission ##
+The homepage aims to provide all the information and help necessary to fully experience the Data Science Workspace on the Adobe Experience Platform.
 
-## Links ##
+
+## Important Links ##
 [Frequently Asked Questions](#faq)
+
 [APIs](http://opensource.adobe.com/acp-data-services-dsw-reference/)
+
 [Tutorials](https://www.adobe.io/apis/cloudplatform/dataservices/data-science-workspace/dsw-tutorials.html)
