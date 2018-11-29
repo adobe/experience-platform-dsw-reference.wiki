@@ -12,3 +12,6 @@ The homepage aims to provide all the information and help necessary to fully exp
 [APIs](http://opensource.adobe.com/acp-data-services-dsw-reference/)
 
 [Tutorials](https://www.adobe.io/apis/cloudplatform/dataservices/data-science-workspace/dsw-tutorials.html)
+
+[Code Snippets](https://github.com/adobe/acp-data-services-dsw-reference/wiki/Code-Snippets)
+
