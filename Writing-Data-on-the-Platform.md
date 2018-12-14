@@ -33,3 +33,12 @@ userToken = "<user token>"
 
 dataFrame.write.format("com.adobe.platform.dataset").option("orgId", "<org id>").option("serviceToken", serviceToken).option("userToken", userToken).option("serviceApiKey", "<service api key>").save("<dataset id>")
 ```
+
+## Scala
+
+```
+serviceToken = "<service token>"
+userToken = "<user token>"
+
+dataFrame.write.format("com.adobe.platform.dataset").option("orgId", "<org id>").option("serviceToken", serviceToken).option("userToken", userToken).option("serviceApiKey", "<service api key>").save("<dataset id>")
+```
