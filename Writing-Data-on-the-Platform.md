@@ -24,3 +24,12 @@ ingestion_url <- "<ingestion url>"
 writer <- psdk$writer$DataSetWriter(catalog_url, ingestion_url)
 writer$write(data_set_id="<dataset id>", dataframe=<dataframe>, ims_org="<ims org>")
 ```
+
+## PySpark3
+
+```
+serviceToken = "<service token>"
+userToken = "<user token>"
+
+dataFrame.write.format("com.adobe.platform.dataset").option("orgId", "<org id>").option("serviceToken", serviceToken).option("userToken", userToken).option("serviceApiKey", "<service api key>").save("<dataset id>")
+```
