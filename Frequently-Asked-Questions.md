@@ -2,3 +2,8 @@
 Safari disables 3rd-party cookies by default. Because your Jupyter VM instance lives on a different domain than its parent frame we currently require that 3rd-party cookies be enabled. Please enable 3rd-party cookies or switch to a different browser, such as Google Chrome.
 
 Our suggestion is to enable 3rd-party cookies selectively for the ***.ds.adobe.net** domain if the browser you are using allows you to.
+
+### Why do some parts of my Jupyter Notebook look scrambled or don't render as code? ###
+This can happen if the cell in question is accidentally changed from `Code` to `Markdown`.  The key combination of `ESC+M` changes a cell to `Markdown`.  A cell's type can be changed by the dropdown indicator at the top of the notebook for the selected cell(s).  To change a cell type to `Code`:
+1. Select the given cell you want to change.
+2. Click the Cell type change dropdown and select `Code`.
