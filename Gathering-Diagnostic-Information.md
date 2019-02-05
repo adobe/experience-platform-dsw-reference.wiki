@@ -4,12 +4,6 @@ When reporting a problem to engineering team, this is the information they will 
 1. The users's alpha numeric @AdobeID
 1. The details of the failed AJAX request
 
-## Environment and IMS Organization
-
-* Env: https://platform.adobe.com/
-* ORG: Data Science Workspace Challenges
-* ORG ID: BF297AE95C3E8E080A495C2A@AdobeOrg
-
 ## The user's @AdobeID
 
 To obtain the alpha numeric @AdobeID
@@ -23,7 +17,7 @@ To obtain the alpha numeric @AdobeID
 
 ## The response of any failed requests
 
-If you receive a failure launching Jupyter and the suggestion above do not help, please use Chrome developer tools to gather the complete AJAX Request info. 
+If you receive a failure launching Jupyter and the suggestion above does not help, please use Chrome developer tools to gather the complete AJAX Request info. 
 
 To capture the full response:
 
