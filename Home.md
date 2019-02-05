@@ -15,3 +15,5 @@ The homepage aims to provide all the information and help necessary to fully exp
 
 [Code Snippets](https://github.com/adobe/acp-data-services-dsw-reference/wiki/Code-Snippets)
 
+[Gathering Diagnostics Information](https://github.com/adobe/experience-platform-dsw-reference/wiki/Gathering-Diagnostic-Information)
+
