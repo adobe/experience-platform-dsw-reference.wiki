@@ -17,7 +17,7 @@ To obtain the alpha numeric @AdobeID
 
 ## The response of any failed requests
 
-If you receive a failure launching Jupyter and the suggestion above does not help, please use Chrome developer tools to gather the complete AJAX Request info. 
+If you receive a failure launching Jupyter, please use Chrome developer tools to gather the complete AJAX Request info. 
 
 To capture the full response:
 
