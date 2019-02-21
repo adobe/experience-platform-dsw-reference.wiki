@@ -3,6 +3,9 @@ Safari disables 3rd-party cookies by default. Because your Jupyter VM instance l
 
 Our suggestion is to enable 3rd-party cookies selectively for the ***.ds.adobe.net** domain if the browser you are using allows you to.
 
+### Why am I seeing a '403 Forbidden' Message when trying to upload or delete a file? ###
+We have found that using an Ad Blocker such as Ghostery or AdBlock Plus need to whitelist "*.adobe.net" in their respective Ad Blocker software. This is due to the fact our Jupyter VMs run on a different domain than the Experience Platform domain.
+
 ### Why do some parts of my Jupyter Notebook look scrambled or don't render as code? ###
 This can happen if the cell in question is accidentally changed from `Code` to `Markdown`.  The key combination of `ESC+M` changes a cell to `Markdown`.  A cell's type can be changed by the dropdown indicator at the top of the notebook for the selected cell(s).  To change a cell type to `Code`:
 1. Select the given cell you want to change.
