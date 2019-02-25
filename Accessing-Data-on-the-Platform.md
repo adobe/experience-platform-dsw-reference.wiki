@@ -120,14 +120,14 @@ To filter Experience Event datasets in Pyspark or Scala please use `spark.sql`
 
 ```pyspark
 #Pyspark
-pd.createOrReplaceTempView("ExperienceEvent")
+pd.createOrReplaceTempView("event")
 timepd = spark.sql("SELECT * FROM event WHERE timestamp > CAST('2019-01-14 00:00:00.0' AS TIMESTAMP) AND timestamp < CAST('2019-01-15 00:00:00.0' AS TIMESTAMP)")
 timepd.show()
 ```
 
 ```Scala
 //Spark
-dataFrame.createOrReplaceTempView("ExperienceEvent")
+dataFrame.createOrReplaceTempView("event")
 val timedf = spark.sql("SELECT * FROM event WHERE timestamp > CAST('2019-01-14 00:00:00.0' AS TIMESTAMP) AND timestamp < CAST('2019-01-15 00:00:00.0' AS TIMESTAMP)")
 timedf.show()
 ```
