@@ -11,7 +11,7 @@ writer.write(data_set_id="<dataset id>", dataframe=<dataframe>, ims_org="<ims or
 
 ## R
 ```
-# Data Access R SDK 0.5.7
+# R Data Access SDK 0.5.7
 library(reticulate)
 use_python("/usr/local/bin/python3")
 
