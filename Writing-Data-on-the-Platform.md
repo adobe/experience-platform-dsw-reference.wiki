@@ -6,7 +6,7 @@ The following set of snippets illustrates how to write back data on the platform
 from data_access_sdk_python.writer import DataSetWriter
 
 writer = DataSetWriter()
-writer.write(data_set_id="<dataset id>", dataframe=<dataframe>, ims_org="<ims org>")
+writer.write(data_set_id="<dataset id>", dataframe=<dataframe>, ims_org="<ims org>", file_format="json")
 ```
 
 ## R
