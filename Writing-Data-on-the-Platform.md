@@ -16,7 +16,7 @@ library(reticulate)
 use_python("/usr/local/bin/python3")
 
 writer <- psdk$writer$DataSetWriter()
-writer$write(data_set_id="<dataset id>", dataframe=<dataframe>, ims_org="<ims org>")
+writer$write(data_set_id="<dataset id>", dataframe=<dataframe>, ims_org="<ims org>", file_format="json")
 ```
 
 ## PySpark3
