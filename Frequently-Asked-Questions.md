@@ -10,3 +10,7 @@ We have found that using an Ad Blocker such as Ghostery or AdBlock Plus need to 
 This can happen if the cell in question is accidentally changed from `Code` to `Markdown`.  The key combination of `ESC+M` changes a cell to `Markdown`.  A cell's type can be changed by the dropdown indicator at the top of the notebook for the selected cell(s).  To change a cell type to `Code`:
 1. Select the given cell you want to change.
 2. Click the Cell type change dropdown and select `Code`.
+
+### How can I install custom libraries for a Python kernel?
+The Python vm comes pre-installed with many popular machine learning libraries.  However, to install custom libraries you can do this in a notebook cell: <br>
+`!pip install <library name>`
