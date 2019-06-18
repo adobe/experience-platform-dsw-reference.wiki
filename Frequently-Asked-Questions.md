@@ -14,3 +14,6 @@ This can happen if the cell in question is accidentally changed from `Code` to `
 ### How can I install custom libraries for a Python kernel?
 The Python vm comes pre-installed with many popular machine learning libraries.  However, to install custom libraries you can do this in a notebook cell: <br>
 `!pip install <library name>`
+
+### How can I install custom libraries for a Pyspark kernel?
+Unfortunately, at this point you cannot self-install extra libraries like you can for Python.  You must contact your Adobe customer service rep to have them installed.
