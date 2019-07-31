@@ -1,7 +1,7 @@
 # Guide to convert Data Access code to Platform SDK in Python
 
 
-##Basic read
+## Basic read
 
 
 ```python
