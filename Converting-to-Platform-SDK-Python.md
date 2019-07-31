@@ -50,8 +50,10 @@ df = reader.load(data_set_id="<dataset id>", ims_org="<ims org id>",\
 
 ```python
 #New Python
-df = dataset_reader.where(dataset_reader['timestamp'].gt('2019-04-10 15:00:00').\
-                           And(dataset_reader['timestamp'].lt('2019-04-10 17:00:00'))).\
-    read()
+df = dataset_reader.where(\
+    dataset_reader['timestamp'].gt('2019-04-10 15:00:00').\
+    And(dataset_reader['timestamp'].lt('2019-04-10 17:00:00'))\
+).read()
+
 df.head()
 ```
