@@ -57,3 +57,13 @@ df = dataset_reader.where(\
 
 df.head()
 ```
+
+The SDK supports certain operators to help filter the dataset
+
+    eq() = '='
+    gt() = '>'
+    ge() = '>='
+    lt() = '<'
+    le() = '<='
+    And() = and operator
+    Or() = or operator
