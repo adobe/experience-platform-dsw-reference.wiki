@@ -24,7 +24,7 @@ df = dataset_reader.limit(100).read()
 df.head()
 ```
 
-Please note that in the new version, `ims_org` is implicit.  Also the environment variable setting will go away once we embedded into the image.
+Please note that in the new version, `ims_org` is implicit.  Also the environment variable setting will go away once we embed them into the build.
 
 ## Batch ID
 
@@ -33,4 +33,25 @@ Along with the new package, batch id will not be referenced.  Please use `offset
 ```
 df = dataset_reader.limit(100).offset(1).read()
 df.head
+```
+
+## Filter by Date
+
+For Experience Event datasets (e.g. datasets from Adobe Analytics), we will compare old and new method of filtering:
+
+
+```python
+#Old Python
+from datetime import date
+df = reader.load(data_set_id="<dataset id>", ims_org="<ims org id>",\
+     batch_id="<batch id>",\
+     date_after=date(<YEAR>,<MONTH>,<DAY>), date_before=date(<YEAR>,<MONTH>,<DAY>))
+```
+
+```python
+#New Python
+df = dataset_reader.where(dataset_reader['timestamp'].gt('2019-04-10 15:00:00').\
+                           And(dataset_reader['timestamp'].lt('2019-04-10 17:00:00'))).\
+    read()
+df.head()
 ```
