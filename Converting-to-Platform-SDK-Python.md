@@ -58,6 +58,8 @@ df = dataset_reader.where(\
 df.head()
 ```
 
+In the old version, the granularity is one day.  In the new version, the granularity is defined by the timestamp.
+
 The SDK supports certain operators to help filter the dataset
 
     eq() = '='
