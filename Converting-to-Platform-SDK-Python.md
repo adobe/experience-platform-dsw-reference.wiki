@@ -74,7 +74,6 @@ df.head()
 
 ```Python
 #New Python
-
 from platform_sdk.dataset_reader import DatasetReader
 dataset_reader = DatasetReader(client_context, "<dataset id>")
 df = dataset_reader.limit(100).read()
@@ -92,7 +91,7 @@ df
 ```
 
 ```R
-#new R
+#New R
 DatasetReader <- psdk$dataset_reader$DatasetReader
 dataset_reader <- DatasetReader(client_context, "<dataset id>") 
 df <- dataset_reader$read() 
@@ -170,7 +169,7 @@ The SDK supports certain operators to help filter the dataset
 ## Basic Write
 
 ```Python
-# Old Python Data Access SDK 
+# Old Python
 from data_access_sdk_python.writer import DataSetWriter
 
 writer = DataSetWriter()
@@ -180,7 +179,6 @@ writer.write(data_set_id="<dataset id>", dataframe=<dataframe>, ims_org="<ims or
 
 ```Python
 # New Python
-
 from platform_sdk.models import Dataset
 from platform_sdk.dataset_writer import DatasetWriter
 
