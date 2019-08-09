@@ -4,12 +4,22 @@
 
 ## Set the following environment variables
 
+The follow env variables need to be set.  In the future, Hanshi will handle setting these for DSW notebooks.
+
 ```
+#Python
 %env ENV_CATALOG_URL=https://platform.adobe.io/data/foundation/catalog/
 %env ENV_QUERY_SERVICE_URL=https://platform.adobe.io/data/foundation/query/
 %env ENV_BULK_INGEST_URL=https://platform.adobe.io/data/foundation/import/
 %env ENV_REGISTRY_URL=https://platform.adobe.io/data/foundation/schemaregistry/tenant/schemas
 ```
+
+```
+#R
+Sys.setenv(ENV_CATALOG_URL = "https://platform.adobe.io/data/foundation/catalog/", 
+           ENV_QUERY_SERVICE_URL = "https://platform.adobe.io/data/foundation/query/",
+           ENV_BULK_INGEST_URL="https://platform.adobe.io/data/foundation/import/",
+           ENV_REGISTRY_URL="https://platform.adobe.io/data/foundation/schemaregistry/tenant/schemas")
 
 ## Basic read
 
