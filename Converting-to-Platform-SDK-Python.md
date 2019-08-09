@@ -34,11 +34,31 @@ client_context = ClientContext(api_key=<api key>,
               service_token=<service token>)
 ```
 
+```
+#R
+library(reticulate)
+use_python("/usr/local/bin/ipython")
+psdk <- import("platform_sdk")
+client_context <- psdk$client_context$ClientContext(api_key=<api key>,
+              org_id=<ims org id>,
+              user_token=<user token>,
+              service_token=<service token>)
+```
 If you are using DSW Notebook, this is already set for you.  However if you wish to change the IMS org, you have to build the `client_context`
 
 ```
 #Python
 client_context = PLATFORM_SDK_CLIENT_CONTEXT
+```
+
+```
+#R
+library(reticulate)
+use_python("/usr/local/bin/ipython")
+psdk <- import("platform_sdk")
+
+py_run_file("../.ipython/profile_default/startup/platform_sdk_context.py")
+client_context <- py$PLATFORM_SDK_CLIENT_CONTEXT
 ```
 
 ## Basic Read
@@ -75,12 +95,8 @@ df
 
 ```R
 #new R
-library(reticulate)
-use_python("/usr/local/bin/ipython")
-psdk <- import("platform_sdk")
-py_run_file("../.ipython/profile_default/startup/platform_sdk_context.py")
 DatasetReader <- psdk$dataset_reader$DatasetReader
-dataset_reader <- DatasetReader(py$PLATFORM_SDK_CLIENT_CONTEXT, "<dataset id") 
+dataset_reader <- DatasetReader(client_context, "<dataset id>") 
 df <- dataset_reader$read() 
 df
 ```
