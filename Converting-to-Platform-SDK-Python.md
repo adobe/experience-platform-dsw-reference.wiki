@@ -6,7 +6,7 @@
 
 The follow env variables need to be set.  In the future, Hanshi will handle setting these for DSW notebooks.
 
-```
+```Python
 #Python
 %env ENV_CATALOG_URL=https://platform.adobe.io/data/foundation/catalog/
 %env ENV_QUERY_SERVICE_URL=https://platform.adobe.io/data/foundation/query/
@@ -14,7 +14,7 @@ The follow env variables need to be set.  In the future, Hanshi will handle sett
 %env ENV_REGISTRY_URL=https://platform.adobe.io/data/foundation/schemaregistry/tenant/schemas
 ```
 
-```
+```R
 #R
 Sys.setenv(ENV_CATALOG_URL = "https://platform.adobe.io/data/foundation/catalog/", 
            ENV_QUERY_SERVICE_URL = "https://platform.adobe.io/data/foundation/query/",
@@ -25,7 +25,7 @@ Sys.setenv(ENV_CATALOG_URL = "https://platform.adobe.io/data/foundation/catalog/
 ## Build Authentication
 Authentication is built from client context.  Here is how to build them:
 
-```
+```Python
 #Python
 from platform_sdk.client_context import ClientContext
 client_context = ClientContext(api_key=<api key>,
@@ -34,7 +34,7 @@ client_context = ClientContext(api_key=<api key>,
               service_token=<service token>)
 ```
 
-```
+```R
 #R
 library(reticulate)
 use_python("/usr/local/bin/ipython")
@@ -46,12 +46,12 @@ client_context <- psdk$client_context$ClientContext(api_key=<api key>,
 ```
 If you are using DSW Notebook, this is already set for you.  However if you wish to change the IMS org, you have to manually build the `client_context` using the above steps.
 
-```
+```Python
 #Python
 client_context = PLATFORM_SDK_CLIENT_CONTEXT
 ```
 
-```
+```R
 #R
 library(reticulate)
 use_python("/usr/local/bin/ipython")
@@ -64,7 +64,7 @@ client_context <- py$PLATFORM_SDK_CLIENT_CONTEXT
 ## Basic Read
 
 
-```python
+```Python
 #Old Python
 from data_access_sdk_python.reader import DataSetReader
 reader = DataSetReader()
@@ -72,7 +72,7 @@ df = reader.load(data_set_id="<dataset id>", ims_org="<ims org id>")
 df.head()
 ```
 
-```python
+```Python
 #New Python
 
 from platform_sdk.dataset_reader import DatasetReader
@@ -104,13 +104,13 @@ Please note that IMS org is now set while building the `client_context.`
 
 Along with the new package, batch id will not be referenced.  Please use `offset` and `limit` to scope the data read
 
-```
+```Python
 #Python
 df = dataset_reader.limit(100).offset(1).read()
 df.head
 ```
 
-```
+```R
 #R
 df <- dataset_reader$limit(10L)$offset(1L)$read() 
 df
@@ -121,7 +121,7 @@ df
 For Experience Event datasets (e.g. datasets from Adobe Analytics), we will compare old and new method of filtering:
 
 
-```python
+```Python
 #Old Python
 from datetime import date
 df = reader.load(data_set_id="<dataset id>", ims_org="<ims org id>",\
@@ -129,7 +129,7 @@ df = reader.load(data_set_id="<dataset id>", ims_org="<ims org id>",\
      date_after=date(<YEAR>,<MONTH>,<DAY>), date_before=date(<YEAR>,<MONTH>,<DAY>))
 ```
 
-```python
+```Python
 #New Python
 df = dataset_reader.where(\
     dataset_reader['timestamp'].gt('2019-04-10 15:00:00').\
@@ -169,7 +169,7 @@ The SDK supports certain operators to help filter the dataset
 
 ## Basic Write
 
-```
+```Python
 # Old Python Data Access SDK 
 from data_access_sdk_python.writer import DataSetWriter
 
