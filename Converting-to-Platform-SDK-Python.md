@@ -105,6 +105,24 @@ df = dataset_reader.where(\
 df.head()
 ```
 
+```R
+#Old R
+datetime <- import("datetime", convert = FALSE)
+df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>",
+                  batch_id="<batch id>",
+                  date_after=datetime$date(<YEAR>L,<MONTH>L,<DAY>L), date_before=datetime$date(<YEAR>L,<MONTH>L,<DAY>L))
+```
+
+```R
+#New R
+df2 <- dataset_reader$where(
+    dataset_reader['timestamp']$gt('2018-12-10 15:00:00')$
+    And(dataset_reader['timestamp']$lt('2019-04-10 17:00:00'))
+)$read()
+
+df2
+```
+
 In the old version, the granularity is one day.  In the new version, the granularity is defined by the timestamp.
 
 The SDK supports certain operators to help filter the dataset
