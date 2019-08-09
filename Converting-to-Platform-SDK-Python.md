@@ -98,6 +98,7 @@ dataset_reader <- DatasetReader(client_context, "<dataset id>")
 df <- dataset_reader$read() 
 df
 ```
+Please note that IMS org is now set while building the `client_context.`
 
 ## Batch ID
 
