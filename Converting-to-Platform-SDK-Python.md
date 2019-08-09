@@ -186,3 +186,9 @@ dataset = Dataset(client_context).get_by_id("<dataset id>")
 dataset_writer = DatasetWriter(client_context, dataset)
 write_tracker = dataset_writer.write(<panda dataframe>, file_format='json')
 ```
+
+```R
+# Old R
+writer <- psdk$writer$DataSetWriter()
+writer$write(data_set_id="<dataset id>", dataframe=<dataframe>, ims_org="<ims org>", file_format="json")
+```
