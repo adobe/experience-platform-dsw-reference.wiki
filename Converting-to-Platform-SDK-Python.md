@@ -44,7 +44,7 @@ client_context <- psdk$client_context$ClientContext(api_key=<api key>,
               user_token=<user token>,
               service_token=<service token>)
 ```
-If you are using DSW Notebook, this is already set for you.  However if you wish to change the IMS org, you have to build the `client_context`
+If you are using DSW Notebook, this is already set for you.  However if you wish to change the IMS org, you have to manually build the `client_context` using the above steps.
 
 ```
 #Python
@@ -80,8 +80,6 @@ dataset_reader = DatasetReader(client_context, "<dataset id>")
 df = dataset_reader.limit(100).read()
 df.head()
 ```
-
-Please note that in the new version, `ims_org` is implicit.  Also the environment variable setting will go away once we embed them into the build.
 
 ```R
 #Old R
