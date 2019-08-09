@@ -166,3 +166,25 @@ The SDK supports certain operators to help filter the dataset
     le() = '<='
     And() = and operator
     Or() = or operator
+
+## Basic Write
+
+```
+# Old Python Data Access SDK 
+from data_access_sdk_python.writer import DataSetWriter
+
+writer = DataSetWriter()
+writer.write(data_set_id="<dataset id>", dataframe=<dataframe>, ims_org="<ims org>", file_format="json")
+```
+
+
+```Python
+# New Python
+
+from platform_sdk.models import Dataset
+from platform_sdk.dataset_writer import DatasetWriter
+
+dataset = Dataset(client_context).get_by_id("<dataset id>")
+dataset_writer = DatasetWriter(client_context, dataset)
+write_tracker = dataset_writer.write(<panda dataframe>, file_format='json')
+```
