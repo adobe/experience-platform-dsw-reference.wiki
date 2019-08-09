@@ -44,6 +44,28 @@ df.head()
 
 Please note that in the new version, `ims_org` is implicit.  Also the environment variable setting will go away once we embed them into the build.
 
+```R
+#Old R
+library(reticulate)
+use_python("/usr/local/bin/python3")
+psdk <- import("data_access_sdk_python")
+reader <- psdk$reader$DataSetReader()
+df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>")
+df
+```
+
+```R
+#new R
+library(reticulate)
+use_python("/usr/local/bin/ipython")
+psdk <- import("platform_sdk")
+py_run_file("../.ipython/profile_default/startup/platform_sdk_context.py")
+DatasetReader <- psdk$dataset_reader$DatasetReader
+dataset_reader <- DatasetReader(py$PLATFORM_SDK_CLIENT_CONTEXT, "<dataset id") 
+df <- dataset_reader$limit(10L)$read() 
+df
+```
+
 ## Batch ID
 
 Along with the new package, batch id will not be referenced.  Please use `offset` and `limit` to scope the data read
