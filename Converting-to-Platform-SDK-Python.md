@@ -101,7 +101,6 @@ df = dataset_reader.where(\
     dataset_reader['timestamp'].gt('2019-04-10 15:00:00').\
     And(dataset_reader['timestamp'].lt('2019-04-10 17:00:00'))\
 ).read()
-
 df.head()
 ```
 
@@ -119,7 +118,6 @@ df2 <- dataset_reader$where(
     dataset_reader['timestamp']$gt('2018-12-10 15:00:00')$
     And(dataset_reader['timestamp']$lt('2019-04-10 17:00:00'))
 )$read()
-
 df2
 ```
 
