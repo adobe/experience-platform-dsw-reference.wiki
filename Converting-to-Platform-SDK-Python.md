@@ -1,5 +1,7 @@
 # Guide to convert Data Access code to Platform SDK in Python
 
+`data_access_sdk_python` will be depreciated soon.  The new Python `platform_sdk` will be the replacement.  This is a guide on how to convert to the new sdk.
+
 ## Set the following environment variables
 
 ```
@@ -22,9 +24,6 @@ df.head()
 
 ```python
 #New Python
-
-%env ENV_CATALOG_URL=https://platform.adobe.io/data/foundation/catalog
-%env ENV_QUERY_SERVICE_URL=https://platform.adobe.io/data/foundation/query
 
 from platform_sdk.dataset_reader import DatasetReader
 dataset_reader = DatasetReader(PLATFORM_SDK_CLIENT_CONTEXT, "<dataset id>")
