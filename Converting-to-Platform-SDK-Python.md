@@ -62,7 +62,7 @@ psdk <- import("platform_sdk")
 py_run_file("../.ipython/profile_default/startup/platform_sdk_context.py")
 DatasetReader <- psdk$dataset_reader$DatasetReader
 dataset_reader <- DatasetReader(py$PLATFORM_SDK_CLIENT_CONTEXT, "<dataset id") 
-df <- dataset_reader$limit(10L)$read() 
+df <- dataset_reader$read() 
 df
 ```
 
@@ -71,8 +71,15 @@ df
 Along with the new package, batch id will not be referenced.  Please use `offset` and `limit` to scope the data read
 
 ```
+#Python
 df = dataset_reader.limit(100).offset(1).read()
 df.head
+```
+
+```
+#R
+df <- dataset_reader$limit(10L)$offset(1L)$read() 
+df
 ```
 
 ## Filter by Date
