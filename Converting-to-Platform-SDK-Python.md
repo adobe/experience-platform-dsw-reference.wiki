@@ -22,7 +22,26 @@ Sys.setenv(ENV_CATALOG_URL = "https://platform.adobe.io/data/foundation/catalog/
            ENV_REGISTRY_URL="https://platform.adobe.io/data/foundation/schemaregistry/tenant/schemas")
 ```
 
-## Basic read
+## Build Authentication
+Authentication is built from client context.  Here is how to build them:
+
+```
+#Python
+from platform_sdk.client_context import ClientContext
+client_context = ClientContext(api_key=<api key>,
+              org_id=<ims org id>,
+              user_token=<user token>,
+              service_token=<service token>)
+```
+
+If you are using DSW Notebook, this is already set for you.  However if you wish to change the IMS org, you have to build the `client_context`
+
+```
+#Python
+client_context = PLATFORM_SDK_CLIENT_CONTEXT
+```
+
+## Basic Read
 
 
 ```python
@@ -37,7 +56,7 @@ df.head()
 #New Python
 
 from platform_sdk.dataset_reader import DatasetReader
-dataset_reader = DatasetReader(PLATFORM_SDK_CLIENT_CONTEXT, "<dataset id>")
+dataset_reader = DatasetReader(client_context, "<dataset id>")
 df = dataset_reader.limit(100).read()
 df.head()
 ```
