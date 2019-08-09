@@ -1,5 +1,12 @@
 # Guide to convert Data Access code to Platform SDK in Python
 
+## Set the following environment variables
+
+%env ENV_CATALOG_URL=https://platform.adobe.io/data/foundation/catalog/
+%env ENV_QUERY_SERVICE_URL=https://platform.adobe.io/data/foundation/query/
+%env ENV_BULK_INGEST_URL=https://platform.adobe.io/data/foundation/import/
+%env ENV_REGISTRY_URL=https://platform.adobe.io/data/foundation/schemaregistry/tenant/schemas
+
 
 ## Basic read
 
