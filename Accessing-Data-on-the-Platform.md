@@ -11,7 +11,7 @@ You can auto-generate the code for a basic read operation by clicking 'Explore D
 The minimal parameters needed to access data are dataset id and ims org.
 
 ```python
-#Python
+# Python
 from data_access_sdk_python.reader import DataSetReader
 reader = DataSetReader()
 df = reader.load(data_set_id="<dataset id>", ims_org="<ims org id>")
@@ -19,7 +19,7 @@ df.head()
 ```
 
 ```R
-#R
+# R
 library(reticulate)
 use_python("/usr/local/bin/python3")
 psdk <- import("data_access_sdk_python")
@@ -29,13 +29,13 @@ df
 ```
 
 ```pyspark
-#Pyspark
+# Pyspark
 pd = spark.read.format("com.adobe.platform.dataset").option('orgId', "<ims org id>").load("<dataset id>")
 pd.describe()
 ```
 
 ```scala
-//Spark
+// Spark
 import com.adobe.platform.dataset.DataSetOptions
 
 val dataFrame = spark.read.format("com.adobe.platform.dataset").option(DataSetOptions.orgId, "<ims org id>").load("<dataset id>")
@@ -45,6 +45,9 @@ dataFrame.show()
 
 
 Pyspark and Scala kernels read and process datasets through a multi-node cluster. The code above will read the entire dataset for both kernels. Python and R kernels are single-node and cannot handle the size of some datasets. Since our platform datasets are broken into batches, Python and R, by default, will *ONLY* read the first batch of the dataset when no batch is specified.
+
+## Query Data using Query Service
+[Query Service in Jupyter Notebook Tutorial](https://www.adobe.io/apis/experienceplatform/home/tutorials/data-science-workspace/dsw-tutorials/dsw-all-tutorials.html#!api-specification/markdown/narrative/tutorials/dsw/prepare_your_data/query_service_integration/query_service_in_jupyter_notebook.md)
 
 ## Reading Batches
 
