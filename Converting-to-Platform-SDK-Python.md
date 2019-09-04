@@ -166,7 +166,7 @@ The SDK supports certain operators to help filter the dataset
     And() = and operator
     Or() = or operator
 
-# Load Selected Columns
+## Load Selected Columns
 
 A further optimization is to limit the columns during reading:
 
@@ -179,6 +179,12 @@ df = dataset_reader.select(['column-a','column-b']).read()
 #R
 df <- dataset_reader$select(c('column-a','column-b'))$read() 
 ```
+
+## Caveats
+
+* There is a hard limit of 10 minute run time for every query.  If you are running into this limit, please use date filtering and selected columns read as describe above.
+
+* The max size of read is 32 GB.  
 
 ## Basic Write
 
