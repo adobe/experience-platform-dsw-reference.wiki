@@ -166,6 +166,20 @@ The SDK supports certain operators to help filter the dataset
     And() = and operator
     Or() = or operator
 
+# Load Selected Columns
+
+A further optimization is to limit the columns during reading:
+
+```Python
+#Python
+df = dataset_reader.select(['column-a','column-b']).read()
+```
+
+```R
+#R
+df <- dataset_reader$select(c('column-a','column-b'))$read() 
+```
+
 ## Basic Write
 
 ```Python
