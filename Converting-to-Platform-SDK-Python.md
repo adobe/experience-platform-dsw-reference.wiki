@@ -9,7 +9,7 @@ The follow env variables need to be set.  In the future, Hanshi will handle sett
 ```Python
 #Python
 %env ENV_CATALOG_URL=https://platform.adobe.io/data/foundation/catalog/
-%env ENV_QUERY_SERVICE_URL=https://platform.adobe.io/data/foundation/query/
+%env ENV_QUERY_SERVICE_URL=https://platform.adobe.io/data/foundation/query
 %env ENV_BULK_INGEST_URL=https://platform.adobe.io/data/foundation/import/
 %env ENV_REGISTRY_URL=https://platform.adobe.io/data/foundation/schemaregistry/tenant/schemas
 ```
@@ -21,6 +21,8 @@ Sys.setenv(ENV_CATALOG_URL = "https://platform.adobe.io/data/foundation/catalog/
            ENV_BULK_INGEST_URL="https://platform.adobe.io/data/foundation/import/",
            ENV_REGISTRY_URL="https://platform.adobe.io/data/foundation/schemaregistry/tenant/schemas")
 ```
+
+If you are working on integration or stage environments, chance `platform` to `platform-int` or `platform-stage` respectively.
 
 ## Build Authentication
 Authentication is built from client context.  Here is how to build them:
