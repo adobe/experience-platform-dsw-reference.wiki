@@ -17,3 +17,10 @@ The Python vm comes pre-installed with many popular machine learning libraries. 
 
 ### How can I install custom libraries for a Pyspark kernel?
 Unfortunately, at this point you cannot self-install extra libraries like you can for Python.  You must contact your Adobe customer service rep to have them installed.
+
+### Is it possible to configure the Spark cluster resources from my JupyterLab VM, assuming I'm using a Spark or PySpark kernel?
+Absolutely, you can configure resources by adding the following block to the first cell of your notebook:
+```
+%%configure -f 
+{"numExecutors":10,"executorMemory":"8G","executorCores":4,"driverMemory":"2G","driverCores":2,"conf":{"spark.cores.max": "40"}}
+```
