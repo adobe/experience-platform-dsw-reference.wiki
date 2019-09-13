@@ -24,3 +24,4 @@ Absolutely, you can configure resources by adding the following block to the fir
 %%configure -f 
 {"numExecutors":10,"executorMemory":"8G","executorCores":4,"driverMemory":"2G","driverCores":2,"conf":{"spark.cores.max": "40"}}
 ```
+You may customize the values as needed.
