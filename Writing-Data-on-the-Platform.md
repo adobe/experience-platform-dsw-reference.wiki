@@ -35,34 +35,38 @@ df.write.format("com.adobe.platform.dataset")
 ```
 #### From a Jupyter Lab Notebook
 
-Data Access SDK 1.1.12
-1) Run the following cell and obtain the corresponding values for:
-* IMS_ORG_ID
-* PYDASDK_IMS_SERVICE_TOKEN
-* PYDASDK_IMS_USER_TOKEN
-```
-%%bash
-set
-```
-2) Set the obtained values as string variables in the following cell:
-```
-IMS_ORG_ID = "<IMS_ORG_ID>"
-PYDASDK_IMS_SERVICE_TOKEN = "<PYDASDK_IMS_SERVICE_TOKEN>"
-PYDASDK_IMS_USER_TOKEN = "<PYDASDK_IMS_USER_TOKEN>"
-```
-3) Next, define a schema for the dataframe of interest in the Schemas tab (left nav) -> Create Schema
-4) Then, create a dataset using using the defined schema from (3) but without uploading any files.
-Note the dataset id and set it as a string variable in the following cell:
+To write data back to the platform follow the following steps.
+
+1) Navigate to the **Data Management - Schema** tab and define a schema for the dataframe of interest.
+
+2) Navigate to the **Data Management - Datasets** tab and create a dataset using the defined schema from (1), but without uploading any files. Note the dataset id and set it as a string variable in the following cell.
 ```
 dataset_id = "<dataset_id>"
 ```
-5) Finally, run the following cell to write the data back to the platform.
+3) Navigate to the **Data Management - Queries** tab and go to Credentials. Copy the Username and set it as the orgId in the following cell.
 ```
-dataframe_to_write.write.format("com.adobe.platform.dataset")
-     .option("orgId", IMS_ORG_ID)
-     .option("serviceToken", PYDASDK_IMS_SERVICE_TOKEN)
-     .option("userToken", PYDASDK_IMS_USER_TOKEN)
-     .option("serviceApiKey", "acp_machineLearning_customer")
+orgId = "<Username>"
+```
+4) Finally, run the following cell to write the data back to the platform (_tenantID placeholders in alias should be replaced with original value e.g. '_acpccedemo').
+```
+from pyspark.sql.functions import lit, monotonically_increasing_id, struct
+
+dataframe_to_write_decorated = dataframe_to_write.withColumnRenamed('timestamp_date', 'timestamp')
+                                             .withColumn('_id', monotonically_increasing_id())          
+                                             .withColumn('eventType', lit(''))
+                                             .select('_id', 'eventType', 'timestamp', struct('count', 'day_of_week', 'week', 'total', 'weekly_prop', 'is_weekday').alias(<_tenantID>))
+
+dataframe_to_write_decorated.printSchema()
+
+userToken = spark.sparkContext.getConf().get("spark.yarn.appMasterEnv.USER_TOKEN")
+serviceToken = spark.sparkContext.getConf().get("spark.yarn.appMasterEnv.SERVICE_TOKEN")
+serviceApiKey = spark.sparkContext.getConf().get("spark.yarn.appMasterEnv.SERVICE_API_KEY")
+
+dataframe_to_write_decorated.write.format("com.adobe.platform.dataset")
+     .option("orgId", orgId)
+     .option("serviceToken", serviceToken)
+     .option("userToken", userToken)
+     .option("serviceApiKey", serviceApiKey)
      .save(dataset_id)
 ```
 
