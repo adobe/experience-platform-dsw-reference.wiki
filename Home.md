@@ -19,3 +19,4 @@ The homepage aims to provide all the information and help necessary to fully exp
 
 [Converting to Platform SDK Python](https://github.com/adobe/experience-platform-dsw-reference/wiki/Converting-to-Platform-SDK-Python)
 
+[Using GIT for Collaboration in Data Science Workspace](https://github.com/adobe/experience-platform-dsw-reference/wiki/Using-Git-for-Collaboration-in-Data-Science-Workspace)
