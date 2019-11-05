@@ -13,5 +13,5 @@ The Git server you intend to use is accessible via the internet. Since the Adobe
 4.	To see a list of available git commands, issue the command: git –help
 5.	Try cloning a repo e.g.: git clone https://github.com/adobe/experience-platform-dsw-reference.git
 6.	Use git as you normally would on your local machine to collaborate with others on notebooks
- 
 
+![GIT in Terminal](images/git-collaboration.png)
