@@ -1,5 +1,3 @@
-# Using Git for Collaboration in Data Science Workspace
-
 Git is a distributed version-control system for tracking changes in source code during software development. Git is pre-installed within the Adobe Data Science Workspace JupyterLab environment.
 
 ## Pre-requisites
