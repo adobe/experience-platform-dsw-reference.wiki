@@ -160,6 +160,21 @@ df = dataset_reader.select(['column-a','column-b']).read()
 df <- dataset_reader$select(c('column-a','column-b'))$read() 
 ```
 
+## Get Sorted Results
+
+There is sort option available to get the results sorted using order by clause. It allows the results received, to be already sorted by specified columns of the dataset and in their order (asc/desc) respectively.
+
+```Python
+#Python
+df = dataset_reader.sort([('column-a', 'asc'), ('column-b', 'desc')])
+```
+Here in the above example, dataframe will be sorted by column-a first in ascending order, rows having same values for column-a, will be sorted by column-b in descending order.
+
+```R
+#R
+df <- dataset_reader$sort(c(('column-a', 'asc'), ('column-b', 'desc')))$read()
+```
+
 ## Caveats
 
 * There is a hard limit of 10 minute run time for every query.  If you are running into this limit, please use date filtering and selected columns read as describe above.
