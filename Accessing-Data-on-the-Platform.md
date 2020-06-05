@@ -32,11 +32,11 @@ client_context <- psdk$client_context$ClientContext(api_key=<api key>,
 If you are using DSW Notebook, this is already set for you.
 
 ```Python
-#Python
+# Python
 client_context = PLATFORM_SDK_CLIENT_CONTEXT
 ```
 ``` R
-#R
+# R
 library(reticulate)
 use_python("/usr/local/bin/ipython")
 psdk <- import("platform_sdk")
@@ -119,7 +119,7 @@ df.show()
 For Experience Event datasets (e.g. datasets from Adobe Analytics), users are encouraged to filter by time range. If the time range options are specified, all batches are considered and `limit` and `start` will be ignored. All timestamps are in UTC.
 
 ```python
-#Python
+# Python
 from platform_sdk.dataset_reader import DatasetReader
 from datetime import date
 dataset_reader = DatasetReader(get_platform_sdk_client_context(), dataset_id="<dataset id>")
@@ -132,7 +132,7 @@ df.head()
 ```
 
 ```R
-#R
+# R
 df2 <- dataset_reader$where(
     dataset_reader['timestamp']$gt('2020-06-05 15:00:00')$
     And(dataset_reader['timestamp']$lt('2020-06-05 17:00:00'))
@@ -145,7 +145,7 @@ df2
 To filter Experience Event datasets in Pyspark or Scala please use `spark.sql`
 
 ```pyspark
-#Pyspark
+# Pyspark
 pd.createOrReplaceTempView("event")
 timepd = spark.sql("SELECT * FROM event WHERE timestamp > CAST('2019-01-14 00:00:00.0' AS TIMESTAMP) AND timestamp < CAST('2019-01-15 00:00:00.0' AS TIMESTAMP)")
 timepd.show()
@@ -163,13 +163,13 @@ timedf.show()
 Use the code below to merge different slices of the same dataset. Please note that different slices might contain different number of columns. The merged data frame should fill a newly joined column with "missing value".
 
 ```python
-#Python
+# Python
 import pandas as pd
 df = pd.concat([df0,df1], ignore_index=True)
 
 ```
 
 ```R
-#R
+# R
 df = merge(df0,df1,all = TRUE)
 ```
